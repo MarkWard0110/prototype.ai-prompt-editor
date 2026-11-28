@@ -6,7 +6,7 @@ namespace PromptEditor
     public class OllamaService : IOllamaService
     {
         private readonly OllamaClient _ollama;
-        private const int TimeoutMinutes = 20;
+        private const int TimeoutMinutes = 320;
 
         public OllamaService(string ollamaApiUrl)
         {

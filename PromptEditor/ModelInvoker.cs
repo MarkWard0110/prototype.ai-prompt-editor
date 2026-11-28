@@ -78,7 +78,6 @@ namespace PromptEditor
                             }).ToList(),
                             Options = request.RequestOptions,
                             Stream = false,
-                            KeepAlive = -1,
                         };
 
                         if (chatRequest.Options.Seed.HasValue == false)

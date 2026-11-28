@@ -130,6 +130,7 @@ function updateInvokeHistoryUI() {
         state.selectedNode.invokeHistory.forEach((invokeItem, index) => {
 
             var responseText = '[waiting...]';
+            var thinkingText = "";
             var responseDuration = "";
             var tokensPerSecond = "";
             var seed = "";
@@ -145,6 +146,7 @@ function updateInvokeHistoryUI() {
             eTokenCount = 'estimate tokens:' + estimatedTokenCount;
 
             if (invokeItem.hasResponse) {
+                thinkingText = invokeItem.response.chatResponse.message.thinking;
                 responseText = invokeItem.response.chatResponse.message.content;
                 responseDuration = 's:' + (invokeItem.response.chatResponse.total_duration ? invokeItem.response.chatResponse.total_duration / 1000000000 : '');
                 tokensPerSecond = 'tps:' + (invokeItem.response.chatResponse.eval_count < 0 ? '' : invokeItem.response.chatResponse.eval_count / (invokeItem.response.chatResponse.eval_duration / 1e9));
@@ -158,6 +160,10 @@ Invoke ${index + 1}:
 REQUEST: (${eTokenCount})
 RESPONSE:(${responseDuration} ${tokensPerSecond} ${seed} ${evalCount} ${promptevalCount})
 
+THINKING:
+${thinkingText}\n\n
+
+CONTENT:
 ${responseText}\n\n`;
             }
             else {

@@ -14,6 +14,7 @@ namespace PromptEditorWeb
 
             builder.Services.AddScoped(sp => new HttpClient { BaseAddress = new Uri(builder.HostEnvironment.BaseAddress) });
             var serverUrl = "http://quorra.homelan.binaryward.com:11434";
+            //var serverUrl = "http://quorra.homelan.binaryward.com:11111";
             var ollamaService = new OllamaService(serverUrl);
             var modelInvoker = new ModelInvoker(serverUrl, maxConcurrentInvocations: 1);
             modelInvoker.Start();
